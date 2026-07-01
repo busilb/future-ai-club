@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>未来AI俱乐部 - 连接AI产业 · 链接未来商务</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --gold: #D4A853;
+            --gold-light: #E8C97A;
+            --dark-bg: #0A0A0F;
+            --dark-card: #12121A;
+            --dark-border: #1E1E2A;
+            --text-primary: #F5F5F5;
+            --text-secondary: #A0A0B0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        a { color: var(--gold); text-decoration: none; transition: color 0.3s; }
+        a:hover { color: var(--gold-light); }
+
+        /* Nav */
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 100;
+            background: rgba(10,10,15,0.92); backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--dark-border);
+            padding: 0 5%;
+        }
+        .nav-inner {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between;
+            height: 64px;
+        }
+        .nav-logo { font-size: 1.2rem; font-weight: 700; color: var(--gold); letter-spacing: 1px; }
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a { color: var(--text-secondary); font-size: 0.95rem; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--gold); }
+        .nav-cta {
+            background: linear-gradient(135deg, var(--gold), #B8892E);
+            color: #0A0A0F; border: none; padding: 8px 24px;
+            border-radius: 6px; font-weight: 600; cursor: pointer;
+            font-size: 0.9rem; transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 20px rgba(212,168,83,0.3); }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; padding: 120px 20px 80px;
+            background: linear-gradient(180deg, rgba(10,10,15,0) 0%, var(--dark-bg) 100%),
+                        radial-gradient(ellipse at 50% 30%, rgba(212,168,83,0.08) 0%, transparent 60%);
+            position: relative;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 800"><circle cx="720" cy="300" r="300" fill="none" stroke="rgba(212,168,83,0.06)" stroke-width="1"/><circle cx="720" cy="300" r="200" fill="none" stroke="rgba(212,168,83,0.04)" stroke-width="1"/><circle cx="720" cy="300" r="400" fill="none" stroke="rgba(212,168,83,0.03)" stroke-width="1"/></svg>') center/cover no-repeat;
+        }
+        .hero-content { position: relative; z-index: 1; max-width: 800px; }
+        .hero h1 {
+            font-size: 3.5rem; font-weight: 800; line-height: 1.2;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold), #B8892E);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+        .hero p { font-size: 1.25rem; color: var(--text-secondary); margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .hero-btn {
+            display: inline-block; background: linear-gradient(135deg, var(--gold), #B8892E);
+            color: #0A0A0F; padding: 14px 48px; border-radius: 8px;
+            font-size: 1.1rem; font-weight: 700; transition: all 0.3s;
+            box-shadow: 0 4px 30px rgba(212,168,83,0.2);
+        }
+        .hero-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(212,168,83,0.35); color: #0A0A0F; }
+
+        /* Stats */
+        .stats {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+            max-width: 1000px; margin: -40px auto 0; padding: 0 20px;
+            position: relative; z-index: 2;
+        }
+        .stat-card {
+            background: var(--dark-card); border: 1px solid var(--dark-border);
+            border-radius: 12px; padding: 32px 20px; text-align: center;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        .stat-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+        .stat-num {
+            font-size: 2.5rem; font-weight: 800; color: var(--gold);
+            display: block; margin-bottom: 8px;
+        }
+        .stat-label { font-size: 0.9rem; color: var(--text-secondary); }
+
+        /* Sections */
+        section { padding: 100px 20px; max-width: 1200px; margin: 0 auto; }
+        .section-title {
+            font-size: 2rem; font-weight: 700; margin-bottom: 12px;
+            position: relative; display: inline-block;
+        }
+        .section-title::after {
+            content: ''; position: absolute; bottom: -8px; left: 0;
+            width: 60px; height: 3px; background: var(--gold); border-radius: 2px;
+        }
+        .section-subtitle { color: var(--text-secondary); font-size: 1.05rem; margin-bottom: 48px; margin-top: 20px; }
+
+        /* Events */
+        .events-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .event-card {
+            background: var(--dark-card); border: 1px solid var(--dark-border);
+            border-radius: 12px; overflow: hidden; transition: all 0.3s;
+        }
+        .event-card:hover { transform: translateY(-4px); border-color: rgba(212,168,83,0.3); }
+        .event-img {
+            width: 100%; height: 200px; object-fit: cover;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--text-secondary); font-size: 3rem;
+        }
+        .event-info { padding: 24px; }
+        .event-date { color: var(--gold); font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; }
+        .event-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; }
+        .event-location { color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 16px; }
+        .event-btn {
+            display: inline-block; border: 1px solid var(--gold); color: var(--gold);
+            padding: 8px 24px; border-radius: 6px; font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+        .event-btn:hover { background: var(--gold); color: #0A0A0F; }
+
+        /* Projects */
+        .projects-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .project-card {
+            background: var(--dark-card); border: 1px solid var(--dark-border);
+            border-radius: 12px; padding: 24px; transition: all 0.3s;
+        }
+        .project-card:hover { transform: translateY(-4px); border-color: rgba(212,168,83,0.3); }
+        .project-icon { font-size: 2.5rem; margin-bottom: 16px; }
+        .project-name { font-size: 1rem; font-weight: 600; margin-bottom: 8px; }
+        .project-desc { color: var(--text-secondary); font-size: 0.85rem; line-height: 1.5; }
+
+        /* Testimonials */
+        .testimonials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .testimonial-card {
+            background: var(--dark-card); border: 1px solid var(--dark-border);
+            border-radius: 12px; padding: 32px; transition: all 0.3s;
+        }
+        .testimonial-card:hover { border-color: rgba(212,168,83,0.3); }
+        .testimonial-text { color: var(--text-secondary); font-style: italic; margin-bottom: 20px; line-height: 1.7; font-size: 0.95rem; }
+        .testimonial-author { display: flex; align-items: center; gap: 12px; }
+        .testimonial-avatar {
+            width: 44px; height: 44px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), #B8892E);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; color: #0A0A0F; font-size: 1.1rem;
+        }
+        .testimonial-name { font-weight: 600; font-size: 0.95rem; }
+        .testimonial-role { color: var(--text-secondary); font-size: 0.8rem; }
+
+        /* Partners */
+        .partners-grid {
+            display: flex; flex-wrap: wrap; gap: 24px;
+            justify-content: center; align-items: center;
+        }
+        .partner-logo {
+            background: var(--dark-card); border: 1px solid var(--dark-border);
+            border-radius: 10px; padding: 20px 36px;
+            color: var(--text-secondary); font-size: 0.95rem; font-weight: 600;
+            transition: all 0.3s; letter-spacing: 1px;
+        }
+        .partner-logo:hover { border-color: var(--gold); color: var(--gold); }
+
+        /* Footer */
+        footer {
+            background: var(--dark-card); border-top: 1px solid var(--dark-border);
+            padding: 60px 20px 30px; margin-top: 60px;
+        }
+        .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 40px; }
+        .footer-section h4 { color: var(--gold); margin-bottom: 16px; font-size: 1rem; }
+        .footer-section p, .footer-section a { color: var(--text-secondary); font-size: 0.9rem; line-height: 2; display: block; }
+        .footer-bottom { max-width: 1200px; margin: 40px auto 0; padding-top: 20px; border-top: 1px solid var(--dark-border); text-align: center; color: var(--text-secondary); font-size: 0.8rem; }
+
+        /* Animations */
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s, transform 0.8s; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* Counter animation */
+        @keyframes countUp { from { opacity: 0; transform: scale(0.5); } to { opacity: 1; transform: scale(1); } }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1rem; }
+            .stats { grid-template-columns: repeat(2, 1fr); }
+            .events-grid { grid-template-columns: 1fr; }
+            .projects-grid { grid-template-columns: repeat(2, 1fr); }
+            .testimonials { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .footer-inner { flex-direction: column; }
+        }
+        @media (max-width: 480px) {
+            .stats { grid-template-columns: 1fr 1fr; gap: 12px; }
+            .stat-num { font-size: 2rem; }
+            .projects-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+    <div class="nav-inner">
+        <div class="nav-logo">未来AI俱乐部</div>
+        <ul class="nav-links">
+            <li><a href="#events">活动</a></li>
+            <li><a href="#projects">项目</a></li>
+            <li><a href="#testimonials">成员说</a></li>
+            <li><a href="#partners">合作伙伴</a></li>
+        </ul>
+        <button class="nav-cta">立即加入</button>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>未来AI俱乐部</h1>
+        <p>连接AI产业，链接未来商务。汇聚AI先行者，共同探索人工智能时代的无限可能。</p>
+        <a href="#" class="hero-btn">申请入会</a>
+    </div>
+</section>
+
+<!-- Stats -->
+<div class="stats">
+    <div class="stat-card fade-in">
+        <span class="stat-num" data-target="600">0</span>
+        <span class="stat-label">社区成员</span>
+    </div>
+    <div class="stat-card fade-in">
+        <span class="stat-num" data-target="100">0</span>
+        <span class="stat-label">线下活动</span>
+    </div>
+    <div class="stat-card fade-in">
+        <span class="stat-num" data-target="80">0</span>
+        <span class="stat-label">行业导师</span>
+    </div>
+    <div class="stat-card fade-in">
+        <span class="stat-num" data-target="300">0</span>
+        <span class="stat-label">孵化项目</span>
+    </div>
+</div>
+
+<!-- Events -->
+<section id="events">
+    <h2 class="section-title fade-in">近期活动</h2>
+    <p class="section-subtitle fade-in">线上线下联动，与AI行业顶尖从业者面对面交流</p>
+    <div class="events-grid">
+        <div class="event-card fade-in">
+            <div class="event-img">🤖</div>
+            <div class="event-info">
+                <div class="event-date">2026年7月12日 · 周六</div>
+                <div class="event-title">AI Agent 实战工坊：从零到一构建智能助手</div>
+                <div class="event-location">📍 杭州 · 梦想小镇</div>
+                <a href="#" class="event-btn">立即报名</a>
+            </div>
+        </div>
+        <div class="event-card fade-in">
+            <div class="event-img">🎯</div>
+            <div class="event-info">
+                <div class="event-date">2026年7月19日 · 周六</div>
+                <div class="event-title">AI+零售：即时零售运营效率提升300%的秘密</div>
+                <div class="event-location">📍 上海 · 张江科学城</div>
+                <a href="#" class="event-btn">立即报名</a>
+            </div>
+        </div>
+        <div class="event-card fade-in">
+            <div class="event-img">🚀</div>
+            <div class="event-info">
+                <div class="event-date">2026年7月26日 · 周六</div>
+                <div class="event-title">Codex / Claude Code 深度实战分享会</div>
+                <div class="event-location">📍 线上直播</div>
+                <a href="#" class="event-btn">立即报名</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+    <h2 class="section-title fade-in">精选项目</h2>
+    <p class="section-subtitle fade-in">社区成员正在探索的AI落地项目</p>
+    <div class="projects-grid">
+        <div class="project-card fade-in">
+            <div class="project-icon">📊</div>
+            <div class="project-name">AI智能选品</div>
+            <div class="project-desc">基于大模型分析市场趋势、竞品数据，自动推荐高潜力商品</div>
+        </div>
+        <div class="project-card fade-in">
+            <div class="project-icon">🛒</div>
+            <div class="project-name">自动订货系统</div>
+            <div class="project-desc">AI预测销量，自动生成补货计划，从大仓到门店全链路自动化</div>
+        </div>
+        <div class="project-card fade-in">
+            <div class="project-icon">💬</div>
+            <div class="project-name">业务数据对话</div>
+            <div class="project-desc">用自然语言查询业务数据，告别SQL和Excel，人人都是数据分析师</div>
+        </div>
+        <div class="project-card fade-in">
+            <div class="project-icon">🤖</div>
+            <div class="project-name">AI数字分身</div>
+            <div class="project-desc">构建个人AI助理，自动处理日报周报、消息回复、数据播报</div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section id="testimonials">
+    <h2 class="section-title fade-in">成员说</h2>
+    <p class="section-subtitle fade-in">听听社区成员的真实声音</p>
+    <div class="testimonials">
+        <div class="testimonial-card fade-in">
+            <div class="testimonial-text">"从碎片化学习到体系化实战，俱乐部帮我闯过了AI最难的第一步。现在团队已经把AI融入日常运营流程。"</div>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar">Z</div>
+                <div>
+                    <div class="testimonial-name">周嗥</div>
+                    <div class="testimonial-role">零售运营 · AI实践者</div>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-card fade-in">
+            <div class="testimonial-text">"搭建了业务数据库的AI对话系统，员工可以直接用自然语言查数据。几十条AI需求已经排期开发中。"</div>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar">L</div>
+                <div>
+                    <div class="testimonial-name">李坳擎</div>
+                    <div class="testimonial-role">技术负责人 · AI架构师</div>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-card fade-in">
+            <div class="testimonial-text">"用Codex重构了后台系统，效率提升显著。俱乐部里的交流让我少走了很多弯路。"</div>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar">P</div>
+                <div>
+                    <div class="testimonial-name">潘天培</div>
+                    <div class="testimonial-role">运营负责人 · Codex深度用户</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Partners -->
+<section id="partners">
+    <h2 class="section-title fade-in">合作伙伴</h2>
+    <p class="section-subtitle fade-in">与优秀企业和平台携手共建AI生态</p>
+    <div class="partners-grid fade-in">
+        <div class="partner-logo">OpenAI</div>
+        <div class="partner-logo">Anthropic</div>
+        <div class="partner-logo">DeepSeek</div>
+        <div class="partner-logo">阿里云</div>
+        <div class="partner-logo">钉钉</div>
+        <div class="partner-logo">Cursor</div>
+        <div class="partner-logo">翱象</div>
+        <div class="partner-logo">元物链</div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-section">
+            <h4>未来AI俱乐部</h4>
+            <p>连接AI产业 · 链接未来商务</p>
+            <p>让每个人都能用AI创造价值</p>
+        </div>
+        <div class="footer-section">
+            <h4>快速链接</h4>
+            <a href="#events">近期活动</a>
+            <a href="#projects">精选项目</a>
+            <a href="#testimonials">成员说</a>
+        </div>
+        <div class="footer-section">
+            <h4>联系我们</h4>
+            <p>钉钉群：零售龙虾研究员</p>
+            <p>邮箱：contact@future-ai-club.com</p>
+        </div>
+        <div class="footer-section">
+            <h4>加入社区</h4>
+            <p>扫码加入钉钉群</p>
+            <p>与600+AI先行者一起成长</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        &copy; 2026 未来AI俱乐部. All Rights Reserved.
+    </div>
+</footer>
+
+<script>
+// Scroll fade-in animation
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Counter animation
+function animateCounter(el) {
+    const target = parseInt(el.dataset.target);
+    const suffix = '+';
+    const duration = 2000;
+    const step = target / (duration / 16);
+    let current = 0;
+    const timer = setInterval(() => {
+        current += step;
+        if (current >= target) {
+            current = target;
+            clearInterval(timer);
+        }
+        el.textContent = Math.floor(current) + suffix;
+    }, 16);
+}
+
+const statObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const num = entry.target.querySelector('.stat-num');
+            if (num && !num.dataset.animated) {
+                num.dataset.animated = 'true';
+                animateCounter(num);
+            }
+        }
+    });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('.stat-card').forEach(el => statObserver.observe(el));
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+});
+</script>
+
+</body>
+</html>
